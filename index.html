@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front Range Winter — palette preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --grama:#E7E3D8;
+    --snowpack:#F2EFE6;
+    --cottonwood:#1F1E19;
+    --fencepost:#635E52;
+    --frontrange:#41556E;
+    --platte:#146C7E;
+    --brick:#7A3B32;
+
+    --display:"Archivo Narrow","Helvetica Neue Condensed",Impact,sans-serif;
+    --body:"Spectral",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--grama);
+    color:var(--cottonwood);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:940px;margin:0 auto;padding:56px 24px 96px}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--fencepost);
+    margin:0 0 10px;
+  }
+
+  h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(38px,7vw,66px);
+    line-height:.98;
+    letter-spacing:-.015em;
+    margin:0 0 18px;
+    text-transform:uppercase;
+  }
+
+  .lede{
+    max-width:56ch;
+    color:var(--fencepost);
+    margin:0 0 8px;
+  }
+
+  hr.rule{
+    border:0;
+    border-top:1px solid var(--cottonwood);
+    opacity:.22;
+    margin:44px 0 34px;
+  }
+
+  h2.section{
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--fencepost);
+    margin:0 0 22px;
+    padding-bottom:8px;
+    border-bottom:1px solid rgba(31,30,25,.18);
+  }
+
+  /* ---- swatches, set as field-sample cards ---- */
+  .samples{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+    gap:1px;
+    background:rgba(31,30,25,.18);
+    border:1px solid rgba(31,30,25,.18);
+  }
+
+  .sample{background:var(--snowpack);display:flex;flex-direction:column}
+
+  .chip{height:104px;border-bottom:1px solid rgba(31,30,25,.12)}
+
+  .meta{padding:12px 13px 15px}
+
+  .meta .name{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:19px;
+    text-transform:uppercase;
+    letter-spacing:.01em;
+    line-height:1.1;
+    margin:0 0 3px;
+  }
+
+  .meta .hex{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--platte);
+    margin:0 0 9px;
+  }
+
+  .meta .role{
+    font-size:13.5px;
+    line-height:1.45;
+    color:var(--fencepost);
+    margin:0;
+  }
+
+  .meta .ratio{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.06em;
+    color:var(--fencepost);
+    margin:8px 0 0;
+    padding-top:7px;
+    border-top:1px solid rgba(31,30,25,.12);
+  }
+
+  /* ---- applied specimens ---- */
+  .specimen{
+    background:var(--snowpack);
+    border:1px solid rgba(31,30,25,.18);
+    padding:26px 24px;
+    margin-bottom:22px;
+  }
+
+  .docket{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--frontrange);
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 14px;
+    margin:0 0 11px;
+  }
+
+  .docket .place{color:var(--brick);font-weight:500}
+
+  .headline{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(23px,3.6vw,31px);
+    line-height:1.08;
+    letter-spacing:-.008em;
+    margin:0 0 10px;
+    max-width:26ch;
+  }
+
+  .headline a{color:var(--cottonwood);text-decoration:none;border-bottom:2px solid var(--platte)}
+  .headline a:hover{color:var(--platte)}
+
+  .dek{margin:0;max-width:60ch;color:var(--fencepost);font-size:16px}
+
+  .outlet{font-style:italic;color:var(--cottonwood)}
+
+  .tally{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    border:1px solid rgba(31,30,25,.18);
+    background:rgba(31,30,25,.18);
+    margin-bottom:22px;
+  }
+
+  .tally div{
+    background:var(--snowpack);
+    flex:1 1 150px;
+    padding:18px 20px;
+  }
+
+  .tally .num{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:40px;
+    line-height:1;
+    color:var(--frontrange);
+    display:block;
+  }
+
+  .tally .lbl{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--fencepost);
+    display:block;
+    margin-top:6px;
+  }
+
+  .note{
+    font-size:14.5px;
+    color:var(--fencepost);
+    max-width:64ch;
+    border-left:2px solid var(--brick);
+    padding-left:16px;
+    margin:26px 0 0;
+  }
+
+  a:focus-visible,.sample:focus-visible{
+    outline:2px solid var(--platte);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion:no-preference){
+    .headline a{transition:color .18s ease}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="samples">
+
+    <div class="sample">
+      <div class="chip" style="background:#E7E3D8"></div>
+      <div class="meta">
+        <p class="name">Grama</p>
+        <p class="hex">#E7E3D8</p>
+      </div>
+    </div>
+
+    <div class="sample">
+      <div class="chip" style="background:#F2EFE6"></div>
+      <div class="meta">
+        <p class="name">Snowpack</p>
+        <p class="hex">#F2EFE6</p>
+      </div>
+    </div>
+
+    <div class="sample">
+      <div class="chip" style="background:#1F1E19"></div>
+      <div class="meta">
+        <p class="name">Cottonwood</p>
+        <p class="hex">#1F1E19</p>
+        <p class="ratio">14.9:1 on Grama · AAA</p>
+      </div>
+    </div>
+
+    <div class="sample">
+      <div class="chip" style="background:#635E52"></div>
+      <div class="meta">
+        <p class="name">Fencepost</p>
+        <p class="hex">#635E52</p>
+        <p class="ratio">5.1:1 on Grama · AA</p>
+      </div>
+    </div>
+
+    <div class="sample">
+      <div class="chip" style="background:#41556E"></div>
+      <div class="meta">
+        <p class="name">Front Range</p>
+        <p class="hex">#41556E</p>
+        <p class="ratio">5.9:1 on Grama · AA</p>
+      </div>
+    </div>
+
+    <div class="sample">
+      <div class="chip" style="background:#146C7E"></div>
+      <div class="meta">
+        <p class="name">Platte</p>
+        <p class="hex">#146C7E</p>
+        <p class="ratio">4.8:1 on Grama · AA</p>
+      </div>
+    </div>
+
+    <div class="sample">
+      <div class="chip" style="background:#7A3B32"></div>
+      <div class="meta">
+        <p class="name">Brick</p>
+        <p class="hex">#7A3B32</p>
+        <p class="ratio">6.5:1 on Grama · AA</p>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="rule">
+
+  <div class="tally">
+    <div><span class="num">20</span><span class="lbl">Awards</span></div>
+    <div><span class="num">6</span><span class="lbl">Organisations</span></div>
+    <div><span class="num">2021</span><span class="lbl">Since</span></div>
+  </div>
+
+  <div class="specimen">
+    <p class="docket"><span>2026</span><span class="place">1st place</span><span>News reporting</span><span>SPJ Colorado</span></p>
+    <h3 class="headline"><a href="#">Legal protections for trans people are "a perversion of God's plan," says Boebert at worship at CO Capitol</a></h3>
+    <p class="dek"><span class="outlet">Colorado Times Recorder</span> · June 2025</p>
+  </div>
+
+  <div class="specimen">
+    <p class="docket"><span>2025</span><span>3rd place</span><span>Labor reporting</span><span>SPJ Colorado</span></p>
+    <h3 class="headline"><a href="#">Organizing the slopes</a></h3>
+    <p class="dek"><span class="outlet">Capital &amp; Main</span> · From the series "Striking Back"</p>
+  </div>
+
+  <h2 class="section" style="margin-top:40px">Applied — work clip</h2>
+
+  <div class="specimen">
+    <p class="docket"><span>July 2024</span><span>Housing</span></p>
+    <h3 class="headline"><a href="#">A place to recover from illness: how medical respite programs help unhoused people heal</a></h3>
+    <p class="dek">Medical respite beds let people leaving hospital finish recovering somewhere other than a sidewalk. Colorado has a few dozen of them. <span class="outlet">Shelterforce</span></p>
+  </div>
+</div>
+</body>
+</html>
